@@ -15,6 +15,7 @@ import * as Haptics from "expo-haptics";
 import { useProgress } from "@/contexts/ProgressContext";
 import { GRADE } from "@/lib/fsrs";
 import { Question } from "@/lib/questionBank";
+import { lessonForCategory } from "@/lib/journey";
 import { palette, space, type, radius, elevation, MIN_TAP, type ThemeColors } from "@/constants/theme";
 
 const SESSION_LENGTH = 12;
@@ -108,6 +109,7 @@ export default function PracticeScreen() {
   if (!q) return null; // unreachable once `done` is handled, but narrows the type
 
   const answered = picked !== null;
+  const relatedLesson = lessonForCategory(q.category);
 
   return (
     <View style={s.screen}>
@@ -184,6 +186,19 @@ export default function PracticeScreen() {
             Hinweis: Diese Frage konnten wir nicht automatisch mit dem amtlichen Katalog abgleichen.
           </Text>
         )}
+        {answered && (
+          <View style={s.explanation} testID="answer-explanation">
+            <Text style={s.explanationLabel}>WARUM?</Text>
+            <Text style={s.explanationTitle}>{relatedLesson.title}</Text>
+            <Text style={s.explanationBody}>{relatedLesson.promise}</Text>
+            <TouchableOpacity
+              testID="open-related-lesson"
+              onPress={() => router.push({ pathname: "/lesson/[id]", params: { id: relatedLesson.id } } as never)}
+            >
+              <Text style={s.explanationLink}>Prinzip in 3 Minuten verstehen</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </ScrollView>
 
       {answered && (
@@ -242,6 +257,11 @@ const styles = (c: ThemeColors) =>
     },
     optionText: { ...type.body, color: c.text, flex: 1 },
     note: { ...type.caption, color: c.textMuted, marginTop: space.sm, lineHeight: 18 },
+    explanation: { backgroundColor: c.primarySoft, borderRadius: radius.lg, padding: space.base, marginTop: space.md },
+    explanationLabel: { ...type.captionStrong, color: c.primary, letterSpacing: 0.6 },
+    explanationTitle: { ...type.bodyStrong, color: c.text, marginTop: space.xs },
+    explanationBody: { ...type.caption, color: c.textSecondary, marginTop: space.xs },
+    explanationLink: { ...type.captionStrong, color: c.primary, marginTop: space.md },
 
     dock: {
       position: "absolute",

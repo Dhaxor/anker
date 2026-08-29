@@ -2,11 +2,12 @@ import React, { useMemo, useState } from "react";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Linking } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { ChevronLeft, Check, MapPin, RotateCcw, Anchor, FileText, Shield } from "lucide-react-native";
+import { ChevronLeft, Check, MapPin, RotateCcw, Anchor, FileText, Shield, Route } from "lucide-react-native";
 import * as Haptics from "expo-haptics";
 import Constants from "expo-constants";
 import { useProgress } from "@/contexts/ProgressContext";
 import { useEntitlement } from "@/contexts/EntitlementContext";
+import { useJourney } from "@/contexts/JourneyContext";
 import { useTheme } from "@/hooks/useTheme";
 import { BUNDESLAENDER, allQuestions, type Bundesland } from "@/lib/questionBank";
 import { space, type, radius, MIN_TAP, type ThemeColors } from "@/constants/theme";
@@ -22,6 +23,7 @@ export default function SettingsScreen() {
   const s = useMemo(() => styles(c), [c]);
   const { region, setRegion, reset } = useProgress();
   const { state, restore } = useEntitlement();
+  const journey = useJourney();
   const [picking, setPicking] = useState(false);
 
   const verified = useMemo(
@@ -42,6 +44,7 @@ export default function SettingsScreen() {
           onPress: () => {
             void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
             reset();
+            journey.resetJourney();
           },
         },
       ]
@@ -108,6 +111,21 @@ export default function SettingsScreen() {
           Drei der 33 Prüfungsfragen kommen aus Ihrem Bundesland. Wenn Sie umziehen, ändern Sie es
           hier.
         </Text>
+
+        <Text style={[s.sectionLabel, { marginTop: space.lg }]}>Persönlicher Lernweg</Text>
+        <TouchableOpacity
+          style={s.row}
+          testID="settings-journey"
+          activeOpacity={0.7}
+          onPress={() => router.push("/journey-setup" as never)}
+        >
+          <Route size={18} color={c.primary} />
+          <View style={{ flex: 1 }}>
+            <Text style={s.rowLabel}>Route anpassen</Text>
+            <Text style={s.hint}>{journey.supportLanguage === "en" ? "Deutsch + English" : "Einfaches Deutsch"}{journey.examDate ? ` · Prüfung ${journey.examDate}` : " · kein Prüfungstermin"}</Text>
+          </View>
+          <Text style={s.rowAction}>Ändern</Text>
+        </TouchableOpacity>
 
         <Text style={[s.sectionLabel, { marginTop: space.lg }]}>Kauf</Text>
         <View style={s.row}>

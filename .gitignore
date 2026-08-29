@@ -1,5 +1,6 @@
 node_modules/
 .expo/
+.expo-export-unique-check/
 dist/
 web-build/
 *.log

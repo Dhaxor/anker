@@ -5,6 +5,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { palette } from "@/constants/theme";
 import { ProgressProvider } from "@/contexts/ProgressContext";
 import { EntitlementProvider } from "@/contexts/EntitlementContext";
+import { JourneyProvider } from "@/contexts/JourneyContext";
 
 export default function RootLayout() {
   const scheme = useColorScheme();
@@ -14,13 +15,15 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <EntitlementProvider>
         <ProgressProvider>
-      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-        }}
-      />
+          <JourneyProvider>
+            <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.background },
+              }}
+            />
+          </JourneyProvider>
         </ProgressProvider>
       </EntitlementProvider>
     </SafeAreaProvider>

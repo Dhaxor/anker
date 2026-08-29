@@ -1,11 +1,8 @@
-// Curo design system — single source of truth. No screen may hardcode a hex
+// Anker design system — single source of truth. No screen may hardcode a hex
 // value or a raw spacing number; everything comes from here.
 //
-// Direction: clinical calm. The audience is nurses, EMTs and students, often
-// mid-shift and tired, so the palette avoids both the sterile hospital blue
-// that reads as "software you're forced to use" and the candy gamification
-// that reads as unserious to a professional. Deep teal carries the care
-// association; the base is warm rather than clinical white.
+// Direction: calm civic confidence. Warm neutrals reduce exam anxiety while
+// deep teal makes official information feel approachable and trustworthy.
 
 /** 60 / 30 / 10 — neutral base, complementary dark, accent. */
 export const palette = {
