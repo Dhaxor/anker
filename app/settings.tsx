@@ -197,7 +197,7 @@ export default function SettingsScreen() {
         </TouchableOpacity>
 
         <Text style={s.version}>
-          Anker {Constants.expoConfig?.version ?? "1.0.0"} · funktioniert offline
+          Anker {Constants.expoConfig?.version ?? "1.0.1"} · funktioniert offline
         </Text>
       </ScrollView>
     </View>

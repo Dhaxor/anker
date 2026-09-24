@@ -12,7 +12,7 @@ need your Apple/GitHub credentials, and exactly what I run afterwards.
 | App | Anker — Einbürgerungstest & Leben in Deutschland |
 | Bundle ID | `app.anker.einbuergerung` |
 | EAS project | `@dhaxor/anker-einbuergerungstest` (`dad0750c-7e7d-41ef-897f-5f5e572d9ca9`) |
-| Version | 1.0.0 (build 1) |
+| Version | 1.0.1 (build 3) |
 | Native build | ✅ green — `b2d80904-6737-4ead-b050-6e41b3370589`, iOS simulator, SDK 57 |
 | Tests | 121 passing, `tsc --noEmit` clean |
 | Store listing | ✅ **pushed live** — name, subtitle, description, keywords, whatsNew, URLs |

@@ -25,6 +25,11 @@ import {
   Question,
   buildExam,
 } from "@/lib/questionBank";
+import {
+  REVIEW_PROMPT_DELAY_MS,
+  maybeRequestStoreReview,
+  type ReviewMoment,
+} from "@/lib/reviewPrompt";
 import { palette, space, type, radius, elevation, MIN_TAP, type ThemeColors } from "@/constants/theme";
 
 function mmss(totalSeconds: number): string {
@@ -39,7 +44,7 @@ export default function ExamScreen() {
   const scheme = useColorScheme();
   const c = scheme === "dark" ? palette.dark : palette.light;
   const s = useMemo(() => styles(c), [c]);
-  const { ready, region, answer, recordAttempt } = useProgress();
+  const { ready, region, answer, recordAttempt, stats } = useProgress();
   const { can, noteExamTaken } = useEntitlement();
 
   const [questions, setQuestions] = useState<Question[] | null>(null);
@@ -48,6 +53,8 @@ export default function ExamScreen() {
   const [submitted, setSubmitted] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(EXAM_MINUTES * 60);
   const graded = useRef(false);
+  /** set by finish() on a pass; read once the verdict is on screen */
+  const reviewMoment = useRef<ReviewMoment | null>(null);
 
   useEffect(() => {
     if (ready && !can("exam")) {
@@ -82,6 +89,15 @@ export default function ExamScreen() {
     graded.current = true;
     const correct = questions.reduce((n, q, i) => (picks[i] === q.correct ? n + 1 : n), 0);
     const passed = correct >= EXAM_PASS_MARK;
+    // The history that led up to this exam; the gate counts today itself.
+    reviewMoment.current = passed
+      ? {
+          passed,
+          activeDays: stats.activeDays,
+          attemptTimes: stats.attempts.map((a) => a.at),
+          now: Date.now(),
+        }
+      : null;
     // Feed the result back into the scheduler so the exam doubles as a review.
     questions.forEach((q, i) => answer(q.id, picks[i] === q.correct ? GRADE.GOOD : GRADE.AGAIN));
     recordAttempt(correct, passed);
@@ -90,7 +106,7 @@ export default function ExamScreen() {
       passed ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning
     );
     setSubmitted(true);
-  }, [questions, picks, answer, recordAttempt, noteExamTaken]);
+  }, [questions, picks, answer, recordAttempt, noteExamTaken, stats]);
 
   useEffect(() => {
     if (secondsLeft === 0 && questions !== null && !submitted) finish();
@@ -127,6 +143,23 @@ export default function ExamScreen() {
       }),
     ]).start();
   }, [submitted, badgeScale, resultFade, resultLift]);
+
+  // A pass is the one moment a candidate is unambiguously glad they used
+  // Anker, so that is when we ask for a rating: once ever, never after a fail,
+  // and only after "Bestanden" has had a beat on screen. Leaving the result or
+  // starting another exam cancels it, so the sheet can never cover a question.
+  useEffect(() => {
+    const moment = reviewMoment.current;
+    if (!submitted || !moment) return;
+    let live = true;
+    const timer = setTimeout(() => {
+      void maybeRequestStoreReview(moment, { stillRelevant: () => live });
+    }, REVIEW_PROMPT_DELAY_MS);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [submitted]);
 
   if (questions === null) {
     return (
