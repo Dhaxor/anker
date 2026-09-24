@@ -16,6 +16,11 @@ import { useProgress } from "@/contexts/ProgressContext";
 import { GRADE } from "@/lib/fsrs";
 import { Question } from "@/lib/questionBank";
 import { lessonForCategory } from "@/lib/journey";
+import {
+  REVIEW_PROMPT_DELAY_MS,
+  isStrongSession,
+  maybeRequestStoreReview,
+} from "@/lib/reviewPrompt";
 import { palette, space, type, radius, elevation, MIN_TAP, type ThemeColors } from "@/constants/theme";
 
 const SESSION_LENGTH = 12;
@@ -26,7 +31,7 @@ export default function PracticeScreen() {
   const scheme = useColorScheme();
   const c = scheme === "dark" ? palette.dark : palette.light;
   const s = useMemo(() => styles(c), [c]);
-  const { ready, queue, answer } = useProgress();
+  const { ready, queue, answer, stats } = useProgress();
 
   // Built once, then frozen, so grading mid-session cannot reshuffle the queue.
   // It must wait for the stored progress to load — building it eagerly caught a
@@ -40,14 +45,40 @@ export default function PracticeScreen() {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
+  const [answeredCount, setAnsweredCount] = useState(0);
 
   const q = questions?.[index];
   const done = questions !== null && index >= questions.length;
+
+  // A strong session is the rating moment for people who rarely sit an exam —
+  // free users get one. Same rules as the exam result: once ever, only after
+  // the summary has had a beat on screen, and cancelled if they leave first.
+  // Keyed on `done` alone: the counts are final by the time it flips.
+  useEffect(() => {
+    if (!done || !isStrongSession(answeredCount, correctCount)) return;
+    const moment = {
+      kind: "practice" as const,
+      answered: answeredCount,
+      correct: correctCount,
+      activeDays: stats.activeDays,
+      attemptTimes: stats.attempts.map((a) => a.at),
+      now: Date.now(),
+    };
+    let live = true;
+    const timer = setTimeout(() => {
+      void maybeRequestStoreReview(moment, { stillRelevant: () => live });
+    }, REVIEW_PROMPT_DELAY_MS);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [done]);
 
   const onPick = (choice: number) => {
     if (picked !== null || !q) return;
     const isRight = choice === q.correct;
     setPicked(choice);
+    setAnsweredCount((n) => n + 1);
     if (isRight) setCorrectCount((n) => n + 1);
     void Haptics.notificationAsync(
       isRight ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning

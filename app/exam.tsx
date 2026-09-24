@@ -92,6 +92,7 @@ export default function ExamScreen() {
     // The history that led up to this exam; the gate counts today itself.
     reviewMoment.current = passed
       ? {
+          kind: "exam",
           passed,
           activeDays: stats.activeDays,
           attemptTimes: stats.attempts.map((a) => a.at),
