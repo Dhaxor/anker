@@ -4,15 +4,15 @@
 
 /* App name (30 max). "Einbürgerungstest" is the head term and stays contiguous;
    splitting a phrase across name and subtitle is penalised by the algorithm. */
-"name" = "Anker: Citizenship Journey";
+"name" = "Anker: Einbürgerungstest 2026";
 
 /* Subtitle (30 max). Carries the SECOND head term, "Leben in Deutschland",
    also contiguous and not duplicated from the name. */
-"subtitle" = "Verstehen. Üben. Ankommen.";
+"subtitle" = "Leben in Deutschland LiD Test";
 
 /* Search Keywords (100 max, comma-separated, no spaces, nothing repeated from
    name or subtitle — Apple already indexes those). */
-"keywords" = "einbürgerungstest,lebenindeutschland,bamf,fragen,deutsch,b1,staatskunde,prüfung,lernen";
+"keywords" = "fragen,300,310,bamf,orientierungskurs,einbürgerung,prüfung,üben,staatsbürgerschaft,bundesland,quiz";
 
 /* Description — not indexed for search, written for conversion. Leads with the
    two things a candidate wants to know: is it the real question set, and will
@@ -22,7 +22,7 @@
 /* Promotional Text (170 max — not indexed, editable without review) */
 "promotionalText" = "Neu: Ihr täglicher Weg verbindet Bürgerwissen, Prüfungssprache, adaptive Fragen und praktische Vorbereitung in einer klaren Route.";
 
-/* What's New (1.0.0) */
-"whatsNew" = "Anker wurde als Citizenship Journey Coach neu aufgebaut:\n\n• Originale Bürgerwissen-Lektionen mit amtlichen Quellen\n• Schwierige Begriffe in einfachem Deutsch oder mit English support\n• Persönliche Tagesroute aus Wissen, Fragen und praktischer Vorbereitung\n• Automatisch intensiver in der letzten Woche vor der Prüfung\n• Drei sichtbare Spuren: Wissen, Sprache und Logistik\n• Weiterhin offline und ohne Konto";
+/* What's New (1.0.1) */
+"whatsNew" = "Kleine Verbesserungen und Fehlerbehebungen. Hilft Ihnen Anker bei der Vorbereitung? Eine Bewertung hilft anderen, die App zu finden.";
 
 "supportUrl" = "https://dhaxor.github.io/anker/";
