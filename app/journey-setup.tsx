@@ -10,6 +10,8 @@ import { MIN_TAP, radius, space, type, type ThemeColors } from "@/constants/them
 import type { SupportLanguage } from "@/lib/journey";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+/** A format example that is always in the future, about three months out. */
+const exampleDate = () => new Date(Date.now() + 90 * 86_400_000).toISOString().slice(0, 10);
 
 export default function JourneySetupScreen() {
   const router = useRouter();
@@ -55,7 +57,7 @@ export default function JourneySetupScreen() {
             testID="exam-date"
             value={examDate}
             onChangeText={setExamDate}
-            placeholder="2026-10-24"
+            placeholder={exampleDate()}
             placeholderTextColor={c.textMuted}
             keyboardType="numbers-and-punctuation"
             autoCapitalize="none"

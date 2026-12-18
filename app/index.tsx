@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from "react";
 import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { BookOpen, CalendarClock, Check, ChevronRight, ClipboardCheck, Flame, Languages, MapPinned, Settings, ShieldCheck, Sparkles } from "lucide-react-native";
+import { AlertTriangle, BookOpen, CalendarClock, Check, ChevronRight, ClipboardCheck, Flame, Languages, MapPinned, Settings, ShieldCheck, Sparkles } from "lucide-react-native";
 import * as Haptics from "expo-haptics";
 import { useProgress } from "@/contexts/ProgressContext";
 import { useJourney } from "@/contexts/JourneyContext";
@@ -84,6 +84,13 @@ export default function HomeScreen() {
         </View>
 
         <View style={s.readiness} testID="readiness-card"><View style={{ flex: 1 }}><Text style={s.step}>PRÜFUNGSBEREITSCHAFT</Text><Text style={s.readinessTitle}>{readiness.expectedScore.toFixed(0)} von {EXAM_TOTAL} erwartet</Text><Text style={s.cardBody}>{proof}% geschätzte Bestehenschance · benötigt: {EXAM_PASS_MARK}</Text></View><TouchableOpacity testID="start-exam" onPress={() => router.push("/exam")}><Text style={s.inlineLink}>Simulation</Text></TouchableOpacity></View>
+
+        {/* Weak spots is one of the three things Pro sells, so it has to be one tap
+            from home. The screen itself sends free users to the paywall. */}
+        <TouchableOpacity testID="open-review" activeOpacity={0.7} onPress={() => { void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); router.push("/review" as never); }} style={[s.routeCard, { marginTop: space.md }]}>
+          <View style={s.routeIcon}><AlertTriangle size={20} color={c.primary} /></View>
+          <View style={{ flex: 1 }}><Text style={s.step}>GEZIELT ÜBEN</Text><Text style={s.cardTitle}>Ihre Schwachstellen</Text><Text style={s.cardBody}>Die Fragen, die Sie immer wieder falsch beantworten.</Text></View><ChevronRight size={18} color={c.textMuted} />
+        </TouchableOpacity>
       </ScrollView>
     </View>
   );

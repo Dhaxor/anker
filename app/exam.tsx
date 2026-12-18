@@ -45,7 +45,7 @@ export default function ExamScreen() {
   const c = scheme === "dark" ? palette.dark : palette.light;
   const s = useMemo(() => styles(c), [c]);
   const { ready, region, answer, recordAttempt, stats } = useProgress();
-  const { can, noteExamTaken } = useEntitlement();
+  const { ready: entitlementReady, can, noteExamTaken } = useEntitlement();
 
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
@@ -57,16 +57,20 @@ export default function ExamScreen() {
   const reviewMoment = useRef<ReviewMoment | null>(null);
 
   useEffect(() => {
-    if (ready && !can("exam")) {
+    // The gate is for STARTING an exam only. Finishing the free one uses up the
+    // allowance, which flips can("exam") while the verdict is on screen; checking
+    // it again here threw free users onto the paywall before they saw their score.
+    if (!ready || !entitlementReady || questions !== null) return;
+    if (!can("exam")) {
       router.replace("/paywall");
       return;
     }
-    if (ready && region && questions === null) {
+    if (region) {
       const exam = buildExam(region, Date.now());
       setQuestions(exam);
       setPicks(Array(exam.length).fill(null));
     }
-  }, [ready, region, questions, can, router]);
+  }, [ready, entitlementReady, region, questions, can, router]);
 
   // Real exams are timed; practising untimed then meeting a clock on the day is
   // the classic failure mode.
@@ -207,6 +211,11 @@ export default function ExamScreen() {
           testID="exam-again"
           activeOpacity={0.85}
           onPress={() => {
+            // The free exam is spent by now, so a second one needs Pro.
+            if (!can("exam")) {
+              router.push("/paywall");
+              return;
+            }
             graded.current = false;
             const next = buildExam(region!, Date.now());
             setQuestions(next);
@@ -382,6 +391,8 @@ const styles = (c: ThemeColors) =>
       borderTopColor: c.border,
     },
     primary: {
+      // the result screen centres its children, which shrank this to its label
+      alignSelf: "stretch",
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",

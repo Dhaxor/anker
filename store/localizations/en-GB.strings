@@ -5,9 +5,9 @@
    description says so. */
 
 "name" = "Anker: German Citizenship Test";
-"subtitle" = "Leben in Deutschland Prep 2026";
-"keywords" = "einbürgerungstest,einburgerungstest,einbuergerungstest,germany,naturalization,exam,questions,life";
+"subtitle" = "Leben in Deutschland Prep 2027";
+"keywords" = "einburgerungstest,einbuergerungstest,germany,life,exam,questions,naturalisation,quiz,2026,bamf,mock";
 "description" = "Anker is a study coach for the German citizenship test (Einbürgerungstest, the "Leben in Deutschland" test). The app is in German, with English help for difficult exam terms whenever you need it.\n\nA CLEAR ROUTE EVERY DAY\n• A short, original civics lesson\n• Adaptive practice questions aimed at your weak spots\n• One practical preparation step for test day\n• More practice automatically in the final week\n\nUNDERSTAND, DON'T JUST MEMORISE\n• Human dignity, separation of powers, Bundestag and Bundesrat in plain German\n• Difficult exam terms explained in English on request\n• Official sources linked from every lesson\n\nTHE REAL EXAM FORMAT\n• 33 questions in 60 minutes\n• 30 general questions plus 3 from your federal state (Bundesland)\n• Personal weak-area review and spaced repetition\n• An honest readiness forecast instead of an empty progress bar\n\nPRIVATE AND OFFLINE\nNo account. No ads. Your route, test date and progress stay on this device.\n\nAnker is an independent study aid. It is not an official BAMF app and does not provide legal advice.";
 "promotionalText" = "Prepare for the Einbürgerungstest with a daily route: a short civics lesson, adaptive questions and the real 33-question exam format, with English help.";
-"whatsNew" = "Small improvements and fixes. If Anker helps you prepare, a rating helps other learners find it.";
+"whatsNew" = "• You now always see your score after a mock exam.\n• Open your weak spots straight from the home screen.\n• Small improvements and fixes.\n\nIf Anker helps you prepare, a rating helps other learners find it.";
 "supportUrl" = "https://dhaxor.github.io/anker/";
